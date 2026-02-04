@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <!-- Updated Title Tag -->
+ <title>Joshi Mark - Executive Portfolio</title>
+ <meta name="description" content="Executive portfolio of Joshi Mark Premnath - 25+ years in Game Studio Leadership, Creative Direction, and Art Production.">
+ 
+ <!-- Fonts -->
+ <link rel="preconnect" href="https://fonts.googleapis.com">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+ 
+ <!-- Icons -->
+ <!-- Tailwind CSS -->
+ <style>
+ html {
+ scroll-padding-top: 80px; 
+ }
+ /* PHASE 3: Fixed Mobile Scroll Jitter. moved gradient to #background-layer */
+ body {
+ color: #f8fafc;
+ overflow-x: hidden;
+ position: relative;
+ }
+
+ /* Fixed Background Layer */
+ #background-layer {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ z-index: -50;
+ background: linear-gradient(to bottom, #02120a 0%, #0d3523 100%);
+ pointer-events: none;
+ }
+ 
+ /* Glassmorphism */
+ .glass-panel {
+ background: rgba(13, 53, 35, 0.4);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border: 1px solid rgba(212, 175, 55, 0.1); 
+ transition: all 0.4s ease;
+ }
+ .glass-panel:hover {
+ border-color: rgba(212, 175, 55, 0.4);
+ background: rgba(13, 53, 35, 0.6);
+ box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+ }
+
+ /* Timeline styling */
+ .timeline-line::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ bottom: 0;
+ left: 20px;
+ width: 2px;
+ background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.3) 10%, rgba(212, 175, 55, 0.3) 90%, transparent);
+ z-index: 0;
+ }
+ @media (min-width: 768px) {
+ .timeline-line::before {
+ left: 50%;
+ transform: translateX(-50%);
+ }
+ }
+
+ /* Scroll Animation Utilities */
+ .reveal {
+ opacity: 0;
+ transform: translateY(30px);
+ transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+ }
+ .reveal.active {
+ opacity: 1;
+ transform: translateY(0);
+ }
+ 
+ .stagger-1 { transition-delay: 100ms; }
+ .stagger-2 { transition-delay: 200ms; }
+ .stagger-3 { transition-delay: 300ms; }
+ .stagger-4 { transition-delay: 400ms; }
+ .stagger-5 { transition-delay: 500ms; }
+
+ /* Gold Shine Text (Champagne Palette) */
+ .text-gold-shine {
+ background: linear-gradient(to right, #D4AF37 20%, #F5E0a3 50%, #D4AF37 80%);
+ -webkit-background-clip: text;
+ background-clip: text;
+ color: transparent;
+ background-size: 200% auto;
+ animation: shine 4s linear infinite;
+ }
+
+ .btn-gold-shine {
+ position: relative;
+ overflow: hidden;
+ background-color: #D4AF37;
+ }
+ .btn-gold-shine::after {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: -100%;
+ width: 100%;
+ height: 100%;
+ background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+ animation: shine-sweep 3s ease-in-out infinite;
+ }
+ @keyframes shine-sweep {
+ 0% { left: -100%; }
+ 20% { left: 100%; }
+ 100% { left: 100%; }
+ }
+
+ .image-fade-bottom {
+ -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+ mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+ }
+
+ /* Interactive Portfolio Backgrounds */
+ .portfolio-bg-layer {
+ position: absolute;
+ inset: 0;
+ background-size: cover;
+ background-position: center;
+ opacity: 0;
+ transition: opacity 0.5s ease-in-out;
+ z-index: 0;
+ pointer-events: none;
+ }
+ .portfolio-bg-active {
+ opacity: 0.25; /* Subtle visibility behind text */
+ }
+ .portfolio-item:hover .item-title {
+ color: #D4AF37;
+ padding-left: 0.5rem;
+ }
+ .portfolio-item .item-title {
+ transition: all 0.3s ease;
+ }
+ </style>
+    <link rel="stylesheet" href="/src/styles.css">
+  </head>
+<body class="antialiased selection:bg-accent selection:text-royal-900">
+ 
+ <!-- Fixed Background for iOS Performance -->
+ <div id="background-layer"></div>
+
+ <!-- Navigation -->
+ <nav class="fixed w-full z-50 glass-panel border-b border-transparent transition-all duration-300" id="navbar">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="flex items-center justify-between h-20">
+ <div class="flex-shrink-0 reveal active">
+ <!-- Updated Logo Text: CAPITALIZED Executive Portfolio -->
+ <a href="#" class="font-sans font-extrabold text-xl md:text-2xl tracking-tighter text-accent group italic">
+ Joshi. Mark<span class="text-accent not-italic font-bold text-sm md:text-base ml-1 opacity-90">: EXECUTIVE PORTFOLIO</span>
+ </a>
+ </div>
+ <div class="hidden md:block">
+ <div class="ml-10 flex items-baseline space-x-8">
+ <a href="#about" class="text-royal-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">About</a>
+ <a href="#competencies" class="text-royal-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">Expertise</a>
+ <a href="#portfolio" class="text-royal-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">Portfolio</a>
+ <a href="#experience" class="text-royal-300 hover:text-accent px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-white/5">Experience</a>
+ <a href="#contact" class="btn-gold-shine text-royal-900 hover:brightness-110 px-5 py-2 rounded-full text-sm font-bold transition-all transform hover:scale-105 hover:shadow-lg hover:shadow-accent/20">Contact</a>
+ </div>
+ </div>
+ <!-- Mobile Menu Button -->
+ <div class="-mr-2 flex md:hidden">
+ <button type="button" id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-royal-400 hover:text-white hover:bg-royal-800 focus:outline-none">
+ <i data-lucide="menu" class="h-6 w-6"></i>
+ </button>
+ </div>
+ </div>
+ </div>
+ 
+ <!-- PHASE 2: Animated Mobile menu -->
+ <div class="hidden md:hidden bg-royal-900 border-b border-royal-800 overflow-hidden transition-all duration-300 ease-in-out" id="mobile-menu">
+ <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+ <a href="#about" class="text-royal-300 hover:text-accent block px-3 py-2 rounded-md text-base font-medium">About</a>
+ <a href="#competencies" class="text-royal-300 hover:text-accent block px-3 py-2 rounded-md text-base font-medium">Expertise</a>
+ <a href="#portfolio" class="text-royal-300 hover:text-accent block px-3 py-2 rounded-md text-base font-medium">Portfolio</a>
+ <a href="#contact" class="text-accent block px-3 py-2 rounded-md text-base font-bold">Contact Me</a>
+ </div>
+ </div>
+ </nav>
+
+ <!-- Hero Section -->
+ <!-- Reduced pb-24 to pb-12 -->
+ <header class="relative pt-40 pb-12 overflow-hidden">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+ 
+ <!-- Badge -->
+ <div class="reveal active stagger-1 inline-block px-4 py-1.5 rounded-full border border-royal-700 bg-royal-800/30 mb-8 backdrop-blur-sm hover:border-accent/50 transition-colors duration-500">
+ <span class="text-gold-shine text-xs font-bold tracking-widest uppercase">25+ Years Industry Veteran</span>
+ </div>
+ 
+<!-- Image with Blending Gradation and Fallback -->
+<div class="reveal active stagger-2 mb-8 relative max-w-[280px] sm:max-w-xs mx-auto group">
+<div class="absolute inset-0 bg-accent/10 rounded-lg blur-2xl group-hover:bg-accent/20 transition-all duration-700"></div>
+<img src="/images/hero-main.png" 
+alt="Joshi Mark Premnath" 
+class="w-full h-auto rounded-lg image-fade-bottom object-cover border-t border-l border-r border-accent/20 relative z-10 shadow-2xl">
+</div>
+
+ <!-- Typography Upgrade -->
+ <h1 class="reveal active stagger-3 text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 font-sans italic">
+ Joshi Mark
+ </h1>
+ 
+ <!-- Simplified Sub-headline -->
+ <p class="reveal active stagger-4 text-xl md:text-2xl text-gold-shine max-w-3xl mx-auto mb-10 font-light leading-relaxed">
+ Executive Portfolio
+ </p>
+ 
+<div class="reveal active stagger-5 flex flex-col sm:flex-row justify-center gap-4">
+  <a href="/Resume_JoshiMarkPremnath_v1.0.pdf" download class="group btn-gold-shine px-6 py-3 bg-accent text-royal-900 rounded-lg font-bold hover:brightness-110 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-1">
+    <i data-lucide="download" class="w-5 h-5 group-hover:scale-110 transition-transform relative z-10"></i>
+    <span class="relative z-10">Download Resume</span>
+  </a>
+
+  <a href="#portfolio" class="group px-6 py-3 border border-royal-600 text-white rounded-lg font-bold hover:border-accent hover:text-accent hover:bg-accent/5 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-1">
+    <i data-lucide="grid" class="w-5 h-5 group-hover:scale-110 transition-transform relative z-10"></i>
+    <span class="relative z-10">View Portfolio</span>
+  </a>
+
+  <a href="#contact" class="group px-6 py-3 border border-royal-600 text-white rounded-lg font-bold hover:border-accent hover:text-accent hover:bg-accent/5 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-1">
+    <i data-lucide="mail" class="w-5 h-5 group-hover:scale-110 transition-transform"></i> Contact Me
+  </a>
+</div>
+
+<!-- New Simplified Tagline -->
+<p class="reveal active stagger-5 text-lg text-royal-300 max-w-3xl mx-auto mt-10 leading-relaxed text-center opacity-90 font-light">
+Building and Mentoring world-class game art teams and studios, high-fidelity experiences, and scalable art pipelines since <strong class="text-accent font-semibold">1997</strong>.
+</p>
+
+<!-- Availability and Key Panels moved under tagline -->
+<div class="w-16 h-0.5 bg-accent mx-auto mt-8 mb-8 rounded-full"></div>
+<p class="text-accent text-lg leading-relaxed text-center">
+Available for leadership roles such as <strong class="text-white">Executive Art Producer</strong> , <strong class="text-white">Creative Director</strong> and <strong class="text-white"> Art Direction Mentor</strong> driving vision, teams, and large-scale game production.
+</p>
+
+<!-- Cards Centrally Aligned (Content centered inside) -->
+<div class="mt-10 grid grid-cols-2 gap-6">
+  <div class="p-4 bg-royal-800/40 rounded-lg border border-royal-700 hover:border-accent/50 transition-colors group cursor-default text-center flex flex-col items-center justify-center">
+    <i data-lucide="layers" class="text-accent w-8 h-8 mb-3 group-hover:scale-110 transition-transform"></i>
+    <h3 class="font-bold text-white">Studio Game-Art Operations</h3>
+    <p class="text-sm text-royal-400 mt-1">Scaling teams processes & pipelines</p>
+  </div>
+  <div class="p-4 bg-royal-800/40 rounded-lg border border-royal-700 hover:border-accent/50 transition-colors group cursor-default text-center flex flex-col items-center justify-center">
+    <i data-lucide="palette" class="text-accent w-8 h-8 mb-3 group-hover:scale-110 transition-transform"></i>
+    <h3 class="font-bold text-white">Creative Direction</h3>
+    <p class="text-sm text-royal-400 mt-1">Creative vision, art direction, and production leadership for AAA & Mobile games</p>
+  </div>
+</div>
+</div>
+ 
+ <!-- Animated Background Elements -->
+ <div class="absolute top-1/4 left-10 w-64 h-64 bg-accent/5 rounded-full blur-3xl animate-float pointer-events-none"></div>
+ <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-green-500/5 rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
+ </header>
+
+ <!-- Executive Summary -->
+ <!-- Reduced py-24 to pt-12 pb-24 to decrease top gap while keeping bottom spacing -->
+ <section id="about" class="pb-24 border-b border-white/5 relative z-20">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-16 items-center">
+ <div class="reveal">
+  <div class="w-21 h-0.5 bg-accent mx-auto mt-8 mb-8 rounded-full"></div>
+ <!-- Title Centered -->
+ <h2 class="text-3xl font-extrabold text-white mb-6 font-sans text-center"> Leading Game Art Strateg for Next-Generation of Play</span><br>
+  <span></h2>
+ 
+ <!-- Paragraphs Force Justified -->
+ <div class="space-y-6 text-royal-300 text-lg leading-relaxed text-justify">
+ <p>
+ Joshi Mark brings a rare combination of <span class="text-accent">executive art leadership, product thinking, and studio-building experience</span>.
+ </p>
+ <p>
+ He specializes in building <span class="text-accent">high-performance creative teams</span>, designing scalable art and production pipelines, and aligning visual direction with player metrics, LiveOps strategy, and commercial outcomes.
+ </p>
+ <p>
+ <span class="text-accent">A strong people leader</span>, he is known for identifying, mentoring, and assembling diverse game art talent into cohesive, <span class="text-accent">motivated teams that consistently deliver at a high bar of quality</span>. From AAA outsourcing to mobile F2P casual products, he helps studios elevate visual quality, accelerate production velocity, reduce rework, and ship consistently at scale.
+</p>
+<div class="w-16 h-0.5 bg-accent mx-auto mt-8 mb-8 rounded-full"></div>
+<p class="text-accent text-lg leading-relaxed text-center">
+Available for leadership roles such as <strong class="text-white">Executive Art Producer</strong> , <strong class="text-white">Creative Director</strong> and <strong class="text-white"> Art Direction Mentor</strong> driving vision, teams, and large-scale game production.
+</p>
+ </div>
+ 
+ <!-- Cards Centrally Aligned (Content centered inside) -->
+
+ </section>
+
+<!-- Visual Break Banner: Game Studio Environment -->
+<section class="relative w-full h-[50vh] min-h-[400px] overflow-hidden reveal">
+<!-- Local studio banner image, configurable from /public/images/banner-studio.jpg -->
+<img src="/images/banner-studio.jpg" 
+alt="Executive in modern game development studio" 
+class="absolute inset-0 w-full h-full object-cover">
+ 
+ <!-- Added slightly darker overlay for better text readability -->
+ <div class="absolute inset-0 bg-gradient-to-t from-royal-900 via-royal-900/60 to-transparent"></div>
+ 
+ <div class="absolute bottom-10 left-0 right-0 text-center px-4">
+ <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-2 font-sans tracking-tight drop-shadow-xl">Leading Creative Innovation in Game Studio</h3>
+ <p class="text-gold-shine text-lg font-light tracking-widest uppercase">Building the Future of Play</p>
+ </div>
+ </section>
+
+ <!-- Core Competencies -->
+ <section id="competencies" class="py-20 bg-royal-850 border-b border-white/5">
+ <div class="max-w-7xl mx-auto px-2 sm:px-3 lg:px-8">
+ <div class="text-center mb-12 reveal">
+ <!-- Updated Heading -->
+ <h2 class="text-3xl font-extrabold text-white mb-4 font-sans"> My Expertise and Core Competencies </h2>
+ <div class="w-16 h-1 bg-accent mx-auto rounded-full"></div>
+ </div>
+ 
+ <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+ <!-- Competency Box 1 -->
+ <div class="glass-panel p-6 rounded-xl hover:-translate-y-1 transition-transform duration-300 reveal stagger-1 group text-left">
+ <div class="flex items-center gap-4 mb-4">
+ <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-royal-900 transition-colors shrink-0">
+ <i data-lucide="users" class="w-5 h-5"></i>
+ </div>
+ <h3 class="font-bold text-white text-lg leading-tight">Team Leadership & Mentoring</h3>
+ </div>
+        <ul class="space-y-2 text-royal-300 text-sm list-disc list-outside ml-4">
+          <li>Mentoring Art Directors & Leads</li>
+          <li>Scaling teams from 10 to 300+</li>
+          <li>Fostering inclusive creative cultures</li>
+          <li>Cross-functional collaboration</li>
+          <li>Mentor career pathway growth</li>
+          <li>Leadership approach rooted in trust and empathy</li>
+        </ul>
+ </div>
+ 
+ <!-- Competency Box 2 -->
+ <div class="glass-panel p-6 rounded-xl hover:-translate-y-1 transition-transform duration-300 reveal stagger-2 group text-left">
+ <div class="flex items-center gap-4 mb-4">
+ <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-royal-900 transition-colors shrink-0">
+ <i data-lucide="git-merge" class="w-5 h-5"></i>
+ </div>
+ <h3 class="font-bold text-white text-lg leading-tight">AI driven Pipeline Architecture</h3>
+ </div>
+ <ul class="space-y-2 text-royal-300 text-sm list-disc list-outside ml-4">
+ <!-- Updated list item as requested -->
+ <li>Architected a proprietary real-time 3D and 2D runtime engine and production toolchain</li>
+ <li>Generative AI integration</li>
+ <li>Mobile performance optimization</li>
+ <li>Reducing draw calls & overhead</li>
+ </ul>
+ </div>
+ 
+ <!-- Competency Box 3 -->
+ <div class="glass-panel p-6 rounded-xl hover:-translate-y-1 transition-transform duration-300 reveal stagger-3 group text-left">
+ <div class="flex items-center gap-4 mb-4">
+ <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-royal-900 transition-colors shrink-0">
+ <i data-lucide="briefcase" class="w-5 h-5"></i>
+ </div>
+ <h3 class="font-bold text-white text-lg leading-tight">Outsourcing Strategy</h3>
+ </div>
+ <ul class="space-y-2 text-royal-300 text-sm list-disc list-outside ml-4">
+ <li>Multi-million dollar budget mgmt</li>
+ <li>Distributed remote development</li>
+ <li>Identifying vendors globally</li>
+ <li>Vendor quality assurance</li>
+ <li>Process and tools to manage vendor relationships>
+ 
+ </ul>
+ </div>
+ 
+ <!-- Competency Box 4 -->
+ <div class="glass-panel p-6 rounded-xl hover:-translate-y-1 transition-transform duration-300 reveal stagger-4 group text-left">
+ <div class="flex items-center gap-4 mb-4">
+ <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-royal-900 transition-colors shrink-0">
+ <i data-lucide="zap" class="w-5 h-5"></i>
+ </div>
+ <h3 class="font-bold text-white text-lg leading-tight">Art Direction</h3>
+ </div>
+    <ul class="space-y-2 text-royal-300 text-sm list-disc list-outside ml-4">
+      <li>Defining visual pillars and vision & creative strategy</li>
+      <li>Visual vision & creative strategy</li>
+      <li>Establishing art pipelines & production standards</li>
+      <li>Style guides & documentation</li>
+      <li>Brand consistency across IPs</li>
+      <li>High-fidelity visual targets</li>
+    </ul>
+ </div>
+
+ <!-- Competency Box 5 -->
+ <div class="glass-panel p-6 rounded-xl hover:-translate-y-1 transition-transform duration-300 reveal stagger-5 group text-left">
+ <div class="flex items-center gap-4 mb-4">
+ <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-royal-900 transition-colors shrink-0">
+ <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+ </div>
+ <h3 class="font-bold text-white text-lg leading-tight">Data-Driven Design</h3>
+ </div>
+ <ul class="space-y-2 text-royal-300 text-sm list-disc list-outside ml-4">
+ <li>A/B testing visual assets</li>
+ <li>UI/UX optimization for conversion</li>
+ <li>CPI reduction strategies</li>
+ <li>Metric-aligned creative goals</li>
+ </ul>
+ </div>
+ 
+ <!-- Competency Box 6 -->
+ <div class="glass-panel p-6 rounded-xl hover:-translate-y-1 transition-transform duration-300 reveal stagger-5 group text-left">
+ <div class="flex items-center gap-4 mb-4">
+ <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-royal-900 transition-colors shrink-0">
+ <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+ </div>
+ <h3 class="font-bold text-white text-lg leading-tight">Education & Training</h3>
+ </div>
+ <ul class="space-y-2 text-royal-300 text-sm list-disc list-outside ml-4">
+ <li>Curriculum development</li>
+ <li>Bridging Industry & Academia</li>
+ <li>Talent pipeline building</li>
+ <li>Mentoring programs</li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- NEW SECTION: How I Contribute & Add Value -->
+ <section class="py-16 relative z-20">
+ <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="glass-panel p-10 rounded-2xl border-l-4 border-accent reveal text-center md:text-left flex flex-col md:flex-row items-center gap-8 shadow-2xl">
+ <div class="flex-shrink-0 p-6 bg-accent/10 rounded-full group hover:bg-accent transition-colors duration-500">
+ <i data-lucide="gem" class="w-12 h-12 text-accent group-hover:text-royal-900 transition-colors duration-500"></i>
+ </div>
+ <div>
+ <h3 class="text-2xl font-bold text-white mb-4 font-sans">How I Contribute & Add Value</h3>
+ <p class="text-royal-300 text-lg leading-relaxed">
+ I bridge the gap between <strong class="text-accent">Creative Vision</strong> and <strong class="text-accent">Operational Reality</strong>. By aligning artistic goals with business strategy, I help studios build high-performance teams, optimize pipelines for scale, and deliver world-class visual experiences that drive player engagement and commercial success.
+ </p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Impact Metrics -->
+ <section id="impact" class="py-20 border-b border-white/5">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+ <div class="text-center p-6 border-r border-white/10 last:border-0 reveal stagger-1 group hover:bg-white/5 rounded-lg transition-colors">
+ <div class="text-5xl font-bold text-white mb-2 flex justify-center">
+ <span class="counter" data-target="350">0</span>+
+ </div>
+ <div class="text-gold-shine text-sm font-bold uppercase tracking-widest group-hover:text-white transition-colors">Team Scale</div>
+ <p class="text-royal-400 text-sm mt-2">Grew Dhruva Interactive to India's largest art house</p>
+ </div>
+ <div class="text-center p-6 border-r border-white/10 last:border-0 reveal stagger-2 group hover:bg-white/5 rounded-lg transition-colors">
+ <div class="text-5xl font-bold text-white mb-2 flex justify-center">
+ <span class="counter" data-target="50">0</span>M+
+ </div>
+ <div class="text-gold-shine text-sm font-bold uppercase tracking-widest group-hover:text-white transition-colors">Installs</div>
+ <p class="text-royal-400 text-sm mt-2">Driven by titles like Teen Patti Gold</p>
+ </div>
+ <div class="text-center p-6 reveal stagger-3 group hover:bg-white/5 rounded-lg transition-colors">
+ <div class="text-5xl font-bold text-white mb-2 flex justify-center">
+ <span class="counter" data-target="5000">0</span>+
+ </div>
+ <div class="text-gold-shine text-sm font-bold uppercase tracking-widest group-hover:text-white transition-colors">Students</div>
+ <p class="text-royal-400 text-sm mt-2">Mentored via AIGA-AID programs</p>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- PHASE 2: Interactive Portfolio Section -->
+ <section id="portfolio" class="py-24">
+ <div class="max-w-7xl mx-auto px-4 sm:px-2 lg:px-2">
+ <div class="text-center mb-16 reveal">
+ <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 font-sans">Games Development and Contribution</h2>
+ <!-- Moved instruction text to bottom with the grid -->
+ </div>
+ 
+ <!-- Detailed Contributions Section (Moved to Top) -->
+ <div class="space-y-12">
+ <div class="text-center mb-10 reveal">
+ <h3 class="text-2xl font-extrabold text-white font-sans">Detailed Role & Contributions</h3>
+ <div class="w-12 h-0.5 bg-accent mx-auto mt-4 rounded-full"></div>
+ </div>
+
+ <!-- Contribution 1: Dhruva Interactive -->
+ <div class="glass-panel p-8 md:p-12 rounded-2xl border-l-4 border-accent reveal">
+ <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+ <div>
+ <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-2">Dhruva Interactive</h3>
+ <div class="flex items-center gap-3">
+ <span class="bg-accent/20 text-accent px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Founding Team Member</span>
+ <span class="text-royal-400 text-sm">India's First Game Studio</span>
+ </div>
+ </div>
+ </div>
+
+ <p class="text-royal-300 mb-10 text-lg leading-relaxed max-w-4xl">
+ I was part of the core founding team of Dhruva Interactive, India's first game development studio. The studio specialized in high-quality game content and asset creation for global publishers and became widely recognized for excellence in racing, sports, and battle-themed games.
+ </p>
+
+<!-- New Wide Cinematic Image for Dhruva Section -->
+<div class="relative w-full h-auto rounded-xl overflow-hidden mb-12 border border-white/10 shadow-2xl group">
+  <img src="/images/portfolio-dhruva.jpg" 
+    alt="Game Art Studio Production Floor" 
+    class="w-full h-auto max-w-full block transform group-hover:scale-105 transition-transform duration-700">
+  <div class="absolute inset-0 bg-gradient-to-t from-royal-900/80 via-transparent to-transparent"></div>
+  <div class="absolute bottom-4 left-6">
+    <p class="text-white text-sm font-medium tracking-wider flex items-center gap-2">
+      <i data-lucide="monitor" class="w-4 h-4 text-accent"></i> Excellence in Vehicle Art & Environments
+    </p>
+  </div>
+</div>
+
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+ <!-- Roles -->
+ <div>
+ <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
+ <i data-lucide="user-cog" class="text-accent w-6 h-6"></i>
+ <h4 class="text-xl font-bold text-white">Role & Responsibilities</h4>
+ </div>
+ <ul class="space-y-4">
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Creative direction for international projects</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Collaboration with global studios, art directors, and technical teams</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Hands-on experience with multiple game engines and visual styles</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Built and led high-performing 2D and 3D art teams</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Designed scalable production pipelines for large asset volumes</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Led early pilots, client presentations, and project acquisition efforts</span>
+ </li>
+ </ul>
+ </div>
+ 
+ <!-- Impact -->
+ <div>
+ <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
+ <i data-lucide="trending-up" class="text-accent w-6 h-6"></i>
+ <h4 class="text-xl font-bold text-white">Impact</h4>
+ </div>
+ <ul class="space-y-4">
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Helped establish Dhruva as a trusted partner for top global game developers and publishers</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Built strong art teams that delivered consistent quality at scale</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Enabled execution of complex AAA racing and simulation titles</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Strengthened studio reputation in realistic vehicle and environment art</span>
+ </li>
+ </ul>
+ </div>
+ </div>
+
+ <!-- Key Projects Table -->
+ <div>
+ <h4 class="text-xl font-bold text-white mb-6">Key Game Projects</h4>
+ <div class="overflow-x-auto">
+ <table class="w-full text-left border-collapse">
+ <thead>
+ <tr class="border-b border-white/10 text-royal-400 text-sm uppercase tracking-wider">
+ <th class="py-4 pr-4">Game Title</th>
+ <th class="py-4 px-4">Publisher</th>
+ <th class="py-4 px-4">Contribution</th>
+ <th class="py-4 pl-4">Outcome</th>
+ </tr>
+ </thead>
+ <tbody class="text-royal-300 divide-y divide-white/5">
+ <tr class="group hover:bg-white/5 transition-colors">
+ <td class="py-4 pr-4 font-bold text-white flex items-center gap-3">
+ <i data-lucide="gamepad-2" class="w-5 h-5 text-accent/70"></i> Forza Motorsport
+ </td>
+ <td class="py-4 px-4">Microsoft</td>
+ <td class="py-4 px-4">Vehicle & Environment art</td>
+ <td class="py-4 pl-4">Developed large-scale realistic environments</td>
+ </tr>
+ <tr class="group hover:bg-white/5 transition-colors">
+ <td class="py-4 pr-4 font-bold text-white flex items-center gap-3">
+ <i data-lucide="trophy" class="w-5 h-5 text-accent/70"></i> FIFA Football Series
+ </td>
+ <td class="py-4 px-4">Electronic Arts</td>
+ <td class="py-4 px-4">Stadium & environment assets</td>
+ <td class="py-4 pl-4">Created immersive football player characters and environments</td>
+ </tr>
+ <tr class="group hover:bg-white/5 transition-colors">
+ <td class="py-4 pr-4 font-bold text-white flex items-center gap-3">
+ <i data-lucide="car" class="w-5 h-5 text-accent/70"></i> Need for Speed Series
+ </td>
+ <td class="py-4 px-4">Electronic Arts</td>
+ <td class="py-4 px-4">Car & track assets</td>
+ <td class="py-4 pl-4">Delivered stylized high-speed racing visuals</td>
+ </tr>
+ <tr class="group hover:bg-white/5 transition-colors">
+ <td class="py-4 pr-4 font-bold text-white flex items-center gap-3">
+ <i data-lucide="flag" class="w-5 h-5 text-accent/70"></i> Project Gotham Racing
+ </td>
+ <td class="py-4 px-4">Microsoft</td>
+ <td class="py-4 px-4">Photo-realistic environment creation</td>
+ <td class="py-4 pl-4">Built detailed urban racing environments</td>
+ </tr>
+ <tr class="group hover:bg-white/5 transition-colors">
+ <td class="py-4 pr-4 font-bold text-white flex items-center gap-3">
+ <i data-lucide="swords" class="w-5 h-5 text-accent/70"></i> Asterix & Obelix XXL2
+ </td>
+ <td class="py-4 px-4">Atari and Étranges Libellules</td>
+ <td class="py-4 px-4">Environment art</td>
+ <td class="py-4 pl-4">Designed stylized environments for the franchise</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </div>
+
+ <!-- Contribution 2: AIGA -->
+ <div class="glass-panel p-8 md:p-12 rounded-2xl border-l-4 border-accent reveal">
+ <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+ <div>
+ <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-2">Asian Institute of Design (AID)</h3>
+ <div class="flex items-center gap-3">
+ <span class="bg-accent/20 text-accent px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Co-Founder</span>
+ <span class="text-royal-400 text-sm">Head of Game Academics</span>
+ </div>
+ </div>
+ </div>
+
+ <p class="text-royal-300 mb-10 text-lg leading-relaxed max-w-4xl">
+ I was a <strong>co-founding member</strong> of the Asian Institute of Gaming and Animation (AIGA), serving as <strong>Head of Game Academics and Creative Director</strong>. My role focused on bridging the gap between the gaming industry and academic training by developing industry-relevant courseware and teaching materials.
+ </p>
+
+<!-- New Wide Cinematic Image for AIGA Section -->
+<div class="relative w-full h-auto rounded-xl overflow-hidden mb-12 border border-white/10 shadow-2xl group">
+  <img src="/images/portfolio-aiga.jpg" 
+    alt="Game Design Classroom Environment" 
+    class="w-full h-auto max-w-full block transform group-hover:scale-105 transition-transform duration-700">
+  <div class="absolute inset-0 bg-gradient-to-t from-royal-900/80 via-transparent to-transparent"></div>
+  <div class="absolute bottom-4 left-6">
+    <p class="text-white text-sm font-medium tracking-wider flex items-center gap-2">
+      <i data-lucide="graduation-cap" class="w-4 h-4 text-accent"></i> Bridging Industry & Education
+    </p>
+  </div>
+</div>
+
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+ <!-- Roles -->
+ <div>
+ <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
+ <i data-lucide="book-open" class="text-accent w-6 h-6"></i>
+ <h4 class="text-xl font-bold text-white">Role & Responsibilities</h4>
+ </div>
+ <ul class="space-y-4">
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Headed Game Academics and Creative Direction</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Designed industry-aligned curriculum and training programs</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Developed courseware from certification to diploma and degree programs</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Collaborated with international universities including University of Wolverhampton and Coventry University</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Served as part of the teaching faculty</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Led student outreach programs across India to promote careers in game development</span>
+ </li>
+ </ul>
+ </div>
+ 
+ <!-- Impact -->
+ <div>
+ <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
+ <i data-lucide="trending-up" class="text-accent w-6 h-6"></i>
+ <h4 class="text-xl font-bold text-white">Impact</h4>
+ </div>
+ <ul class="space-y-4">
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Helped establish AIGA as one of India's early dedicated game development institutes</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Trained and mentored over <strong class="text-white">5,000 students</strong></span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Enabled students to enter the global game industry</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Many alumni now hold senior and leadership roles worldwide</span>
+ </li>
+ </ul>
+ </div>
+ </div>
+ </div>
+
+ <!-- Contribution 3: Moonfrog Labs -->
+ <div class="glass-panel p-8 md:p-12 rounded-2xl border-l-4 border-accent reveal">
+ <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+ <div>
+ <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-2">Moonfrog Labs</h3>
+ <div class="flex items-center gap-3">
+ <span class="bg-accent/20 text-accent px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Executive Producer</span>
+ <span class="text-royal-400 text-sm">Creative Direction</span>
+ </div>
+ </div>
+ </div>
+
+ <p class="text-royal-300 mb-10 text-lg leading-relaxed max-w-4xl">
+ I served as <strong>Executive Producer - Art & Design</strong> at Moonfrog Labs, a leading mobile game developer in India backed by Sequoia Capital. I was responsible for leading art production, creative direction, and scaling art teams for top-grossing mobile titles.
+ </p>
+
+<!-- New Wide Cinematic Image for Moonfrog Section -->
+<div class="relative w-full h-auto rounded-xl overflow-hidden mb-12 border border-white/10 shadow-2xl group">
+  <img src="/images/portfolio-moonfrog.jpg" 
+    alt="Mobile Game Development Studio" 
+    class="w-full h-auto max-w-full block transform group-hover:scale-105 transition-transform duration-700">
+  <div class="absolute inset-0 bg-gradient-to-t from-royal-900/80 via-transparent to-transparent"></div>
+  <div class="absolute bottom-4 left-6">
+    <p class="text-white text-sm font-medium tracking-wider flex items-center gap-2">
+      <i data-lucide="smartphone" class="w-4 h-4 text-accent"></i> Leading India's Mobile F2P Revolution
+    </p>
+  </div>
+</div>
+
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
+ <!-- Roles: Leadership -->
+ <div>
+ <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
+ <i data-lucide="crown" class="text-accent w-6 h-6"></i>
+ <h4 class="text-xl font-bold text-white">Leadership & Strategy</h4>
+ </div>
+ <ul class="space-y-4">
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Led art production for multiple live games and new prototypes</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Managed internal art teams and external outsourcing partners</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Driven data-driven design decisions based on user metrics</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <i data-lucide="check-circle-2" class="w-5 h-5 text-accent/50 mt-0.5 flex-shrink-0"></i>
+ <span>Focused on building culturally relevant visuals for the Indian audience</span>
+ </li>
+ </ul>
+ </div>
+ 
+ <!-- Roles: Operations -->
+ <div>
+ <div class="flex items-center gap-3 mb-6 border-b border-white/10 pb-3">
+ <i data-lucide="settings-2" class="text-accent w-6 h-6"></i>
+ <h4 class="text-xl font-bold text-white">Production & Operations</h4>
+ </div>
+ <ul class="space-y-4">
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Defined art pipelines, production processes, and quality benchmarks</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Optimized art assets for performance on diverse mobile devices</span>
+ </li>
+ <li class="flex items-start gap-3 text-royal-300">
+ <span class="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0"></span>
+ <span>Worked closely with senior art directors, product managers, and engineering</span>
+ </li>
+ </ul>
+ </div>
+ </div>
+
+ <!-- Key Projects Table -->
+ <div>
+ <h4 class="text-xl font-bold text-white mb-6">Key Titles & Contributions</h4>
+ <div class="overflow-x-auto">
+ <table class="w-full text-left border-collapse">
+ <thead>
+ <tr class="border-b border-white/10 text-royal-400 text-sm uppercase tracking-wider">
+ <th class="py-4 pr-4">Game Title</th>
+ <th class="py-4 px-4">Contribution</th>
+ </tr>
+ </thead>
+ <tbody class="text-royal-300 divide-y divide-white/5">
+ <tr class="group hover:bg-white/5 transition-colors">
+ <td class="py-4 pr-4 font-bold text-white flex items-center gap-3">
+ <i data-lucide="spade" class="w-5 h-5 text-accent/70"></i> Teen Patti Gold
+ </td>
+ <td class="py-4 px-4">Led overall art direction and visual quality for one of India's highest-grossing card games with 6M+ monthly active players.</td>
+ </tr>
+ <tr class="group hover:bg-white/5 transition-colors">
+ <td class="py-4 pr-4 font-bold text-white flex items-center gap-3">
+ <i data-lucide="star" class="w-5 h-5 text-accent/70"></i> Alia Bhatt: Star Life
+ </td>
+ <td class="py-4 px-4">Directed celebrity-driven visual style, fashion systems, UI, and narrative presentation for a Bollywood life-simulation game.</td>
+ </tr>
+ <tr class="group hover:bg-white/5 transition-colors">
+ <td class="py-4 pr-4 font-bold text-white flex items-center gap-3">
+ <i data-lucide="swords" class="w-5 h-5 text-accent/70"></i> Baahubali: The Game
+ </td>
+ <td class="py-4 px-4">Oversaw world-building, characters, and battle visuals for the RTS game set in the Baahubali universe.</td>
+ </tr>
+ <tr class="group hover:bg-white/5 transition-colors">
+ <td class="py-4 pr-4 font-bold text-white flex items-center gap-3">
+ <i data-lucide="dice-5" class="w-5 h-5 text-accent/70"></i> Ludo Club
+ </td>
+ <td class="py-4 px-4">Guided art direction and UX visuals for a social multiplayer board game focused on mass-market engagement.</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </div>
+
+ <!-- Contribution 4: Super Huge Studios -->
+ <div class="glass-panel p-8 md:p-12 rounded-2xl border-l-4 border-accent reveal">
+ <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+ <div>
+ <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-2">Super Huge Studios</h3>
+ <div class="flex items-center gap-3">
+ <span class="bg-accent/20 text-accent px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">CEO & Studio Head</span>
+ <span class="text-royal-400 text-sm">Product Leadership</span>
+ </div>
+ </div>
+ </div>
+
+ <p class="text-royal-300 mb-10 text-lg leading-relaxed max-w-4xl">
+ As a <strong>Founding Member</strong> of the Gaming Studio at Machani Group and <strong>CEO/Studio Head</strong> of Super Huge Studios, I led creative direction, production, and AI-enhanced workflows for mobile games across casual and hybrid-casual genres. I owned end-to-end delivery, live operations, and data-driven optimization across Android and iOS.
+ </p>
+
+<!-- New Wide Cinematic Image for Super Huge Studios Section -->
+<div class="relative w-full h-auto rounded-xl overflow-hidden mb-12 border border-white/10 shadow-2xl group">
+  <img src="/images/section-mobile-studio.jpg" 
+    alt="Super Huge Studios AI-First Development Environment" 
+    class="w-full h-auto max-w-full block transform group-hover:scale-105 transition-transform duration-700">
+  <div class="absolute inset-0 bg-gradient-to-t from-royal-900/80 via-transparent to-transparent"></div>
+  <div class="absolute bottom-4 left-6">
+    <p class="text-white text-sm font-medium tracking-wider flex items-center gap-2">
+      <i data-lucide="cpu" class="w-4 h-4 text-accent"></i> AI-Enhanced Hybrid Casual Production
+    </p>
+  </div>
+</div>
+
+ <!-- Key Product Feature -->
+ <div class="mb-10">
+ <div class="flex items-center gap-3 mb-6">
+ <i data-lucide="crown" class="text-accent w-6 h-6"></i>
+ <h4 class="text-xl font-bold text-white">Key Product: Solitaire Candy World</h4>
+ </div>
+ 
+ <!-- High Level Metrics Grid -->
+ <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+ <div class="bg-royal-800/50 rounded-lg p-5 border border-white/5">
+ <div class="text-royal-400 text-xs uppercase tracking-wider font-bold mb-2">Retention</div>
+ <div class="text-2xl font-bold text-white"> 42.3% <span class="text-sm text-royal-400 font-normal"> (USA)</span></div>
+ <div class="text-sm text-royal-500 mt-1">Dec - Jan 2026</div>
+ </div>
+ <div class="bg-royal-800/50 rounded-lg p-5 border border-white/5">
+ <div class="text-royal-400 text-xs uppercase tracking-wider font-bold mb-2">Average Play Time</div>
+ <div class="text-2xl font-bold text-white">23 mins <span class="text-sm text-royal-400 font-normal">avg</span></div>
+ <div class="text-sm text-accent mt-1">D0 playtime - 40 mins</div>
+ </div>
+ <div class="bg-royal-800/50 rounded-lg p-5 border border-white/5">
+ <div class="text-royal-400 text-xs uppercase tracking-wider font-bold mb-2">Monetization</div>
+ <div class="text-2xl font-bold text-white">ROAS - 16% <span class="text-sm text-royal-400 font-normal">Ads</span></div>
+ <div class="text-sm text-royal-400 mt-1">Sessions per day 2.2</div>
+ </div>
+ </div>
+
+  <!-- Target Audience & About the Game -->
+  <div class="glass-panel p-8 rounded-2xl border border-white/5 mb-8">
+    <div class="max-w-4xl mx-auto text-center">
+      <h5 class="text-sm font-bold text-royal-300 mb-2 uppercase tracking-wide">Target Audience</h5>
+      <div class="text-white font-semibold text-lg mb-6">Women 35 Plus, USA</div>
+
+      <h5 class="text-sm font-bold text-royal-300 mb-2 uppercase tracking-wide">About the Game</h5>
+      <p class="text-royal-300 mb-4 text-lg leading-relaxed">
+        Step into a delightful world where classic solitaire meets a sweet candy adventure.
+      </p>
+      <p class="text-royal-300 mb-4 text-lg leading-relaxed">
+        This charming card game takes you on a relaxing journey through a vibrant amusement park filled with colorful lands, playful surprises, and lighthearted challenges. Every shuffle brings a new treat, every win unlocks something magical.
+      </p>
+      <p class="text-royal-300 mb-4 text-lg leading-relaxed">
+        Enjoy a soothing blend of TriPeaks, Pyramid, and Klondike gameplay thoughtfully crafted for calm moments, gentle focus, and feel-good fun. Clear the deck, solve easy puzzles, and explore beautifully designed worlds at your own pace.
+      </p>
+      <p class="text-royal-300 mb-6 text-lg leading-relaxed">
+        Whether you have five minutes or a cozy evening, it’s the perfect little escape simple to play, satisfying to master, and always a bit sweet.
+      </p>
+
+      <p class="text-accent font-semibold text-lg mb-6">Shuffle. Match. Relax. Repeat.</p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://play.google.com/store/apps/details?id=com.superhugestudios.candyworld.free.harvest&hl=en_IN" target="_blank" class="btn-gold-shine px-6 py-3 rounded-full text-royal-900 font-bold shadow-md inline-block">Download on Google Play</a>
+        <a href="https://apps.apple.com/in/app/solitaire-candy-world/id6477533299" target="_blank" class="px-6 py-3 rounded-full border border-white/10 text-white font-semibold inline-block">Download on App Store</a>
+      </div>
+    </div>
+  </div>
+ </div>
+ </div>
+
+ <!-- Contribution 5: Entrepreneurship and Gaming -->
+ <div class="glass-panel p-8 md:p-12 rounded-2xl border-l-4 border-accent reveal">
+ <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+ <div>
+ <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-2">Entrepreneurship and Gaming</h3>
+ <div class="flex items-center gap-3">
+ <span class="bg-accent/20 text-accent px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Social Impact</span>
+ <span class="text-royal-400 text-sm">Gamification & Research</span>
+ </div>
+ </div>
+ </div>
+
+ <p class="text-royal-300 mb-10 text-lg leading-relaxed max-w-4xl">
+ Throughout my career, I have actively pursued entrepreneurship by applying games and gamification to solve real-world problems. Many of these initiatives were self-funded, research-driven, and built for impact rather than commercial gain, bringing deep personal and professional satisfaction.
+ </p>
+
+<!-- New Wide Cinematic Image for Entrepreneurship Section -->
+<div class="relative w-full h-auto rounded-xl overflow-hidden mb-12 border border-white/10 shadow-2xl group">
+  <img src="/images/section-ai-lab.jpg" 
+    alt="Social Impact Innovation Lab with Robotics and Gaming" 
+    class="w-full h-auto max-w-full block transform group-hover:scale-105 transition-transform duration-700">
+  <div class="absolute inset-0 bg-gradient-to-t from-royal-900/80 via-transparent to-transparent"></div>
+  <div class="absolute bottom-4 left-6">
+    <p class="text-white text-sm font-medium tracking-wider flex items-center gap-2">
+      <i data-lucide="heart-handshake" class="w-4 h-4 text-accent"></i> Gamification for Education & Healthcare
+    </p>
+  </div>
+</div>
+
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+ <!-- Item 1 -->
+ <div class="bg-royal-800/30 p-6 rounded-xl border border-white/5 hover:border-accent/30 transition-colors">
+ <div class="flex justify-between items-start mb-4">
+ <div class="p-3 bg-royal-700/50 rounded-lg text-accent">
+ <i data-lucide="monitor" class="w-6 h-6"></i>
+ </div>
+ <span class="text-sm font-bold text-royal-500 bg-royal-900/50 px-2 py-1 rounded">1996</span>
+ </div>
+ <h4 class="text-xl font-bold text-white mb-2">AniMate</h4>
+ <p class="text-royal-400 text-sm leading-relaxed">
+ An interactive, computer-based learning experience for children, using gamification to teach the Seven Wonders of the World.
+ </p>
+ </div>
+
+ <!-- Item 2 -->
+ <div class="bg-royal-800/30 p-6 rounded-xl border border-white/5 hover:border-accent/30 transition-colors">
+ <div class="flex justify-between items-start mb-4">
+ <div class="p-3 bg-royal-700/50 rounded-lg text-accent">
+ <i data-lucide="school" class="w-6 h-6"></i>
+ </div>
+ <span class="text-sm font-bold text-royal-500 bg-royal-900/50 px-2 py-1 rounded">2016</span>
+ </div>
+ <h4 class="text-xl font-bold text-white mb-2">AnimaticX</h4>
+ <p class="text-royal-400 text-sm leading-relaxed">
+ A school-focused educational platform that used games and a sandbox-style learning environment to improve engagement and concept retention in academic subjects.
+ </p>
+ </div>
+
+ <!-- Item 3 -->
+ <div class="bg-royal-800/30 p-6 rounded-xl border border-white/5 hover:border-accent/30 transition-colors">
+ <div class="flex justify-between items-start mb-4">
+ <div class="p-3 bg-royal-700/50 rounded-lg text-accent">
+ <i data-lucide="bot" class="w-6 h-6"></i>
+ </div>
+ <span class="text-sm font-bold text-royal-500 bg-royal-900/50 px-2 py-1 rounded">2023</span>
+ </div>
+ <h4 class="text-xl font-bold text-white mb-2">Robotics-Based Games for Senior Care</h4>
+ <p class="text-royal-400 text-sm leading-relaxed">
+ Designed and deployed game experiences for elderly users in care homes, combining gamification with humanoid robotics to support engagement and emotional well-being.
+ </p>
+ </div>
+
+ <!-- Item 4 -->
+ <div class="bg-royal-800/30 p-6 rounded-xl border border-white/5 hover:border-accent/30 transition-colors">
+ <div class="flex justify-between items-start mb-4">
+ <div class="p-3 bg-royal-700/50 rounded-lg text-accent">
+ <i data-lucide="brain" class="w-6 h-6"></i>
+ </div>
+ <span class="text-sm font-bold text-accent bg-royal-900/50 px-2 py-1 rounded border border-accent/20">2024 - Present</span>
+ </div>
+ <h4 class="text-xl font-bold text-white mb-2">PHD - Elderly Care Research Program</h4>
+ <p class="text-royal-400 text-sm leading-relaxed">
+ Ongoing PhD research exploring the effectiveness of “prescription games” in improving cognitive memory recall and retention among older adults, with the goal of developing evidence-based digital interventions for healthy aging.
+ </p>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Summary Interactive Grid (Moved to Bottom) -->
+ <div class="mt-24">
+ <div class="text-center mb-8 reveal">
+ <h3 class="text-2xl font-extrabold text-white font-sans">Project Visuals</h3>
+ <p class="text-royal-400 max-w-2xl mx-auto">Hover over the titles below to preview the visual context.</p>
+ </div>
+
+ <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+ <!-- Mobile Card Interactive -->
+ <div class="glass-panel rounded-2xl p-8 relative overflow-hidden group min-h-[400px] reveal stagger-1">
+ <!-- Dynamic Backgrounds -->
+ <div class="absolute inset-0 bg-royal-900 z-0"></div>
+<div id="bg-tpg" class="portfolio-bg-layer" style="background-image: url('/images/bg-tpg.jpg');"></div>
+<div id="bg-ludo" class="portfolio-bg-layer" style="background-image: url('/images/bg-ludo.jpg');"></div>
+<div id="bg-baahubali" class="portfolio-bg-layer" style="background-image: url('/images/bg-baahubali.jpg');"></div>
+<div id="bg-solitaire" class="portfolio-bg-layer" style="background-image: url('/images/bg-solitaire.jpg');"></div>
+ <div class="absolute inset-0 bg-royal-900/85 z-0"></div>
+
+ <!-- Content -->
+ <div class="relative z-10">
+ <div class="flex items-center gap-4 mb-8">
+ <div class="p-3 bg-royal-800/50 rounded-lg border border-accent/20">
+ <i data-lucide="smartphone" class="w-8 h-8 text-accent"></i>
+ </div>
+ <h3 class="text-2xl font-bold text-white">Mobile F2P Leaders</h3>
+ </div>
+ <ul class="space-y-6">
+ <li class="portfolio-item cursor-pointer flex justify-between items-center border-b border-white/10 pb-4 last:border-0" 
+ onmouseenter="changeBg('bg-tpg')" onmouseleave="resetBg()">
+ <div>
+ <span class="block text-white font-medium item-title text-lg">Teen Patti Gold</span>
+ <span class="text-xs text-royal-400">Moonfrog Labs</span>
+ </div>
+ <div class="text-right">
+ <span class="block text-accent font-bold">50M+ Installs</span>
+ </div>
+ </li>
+ <li class="portfolio-item cursor-pointer flex justify-between items-center border-b border-white/10 pb-4 last:border-0"
+ onmouseenter="changeBg('bg-ludo')" onmouseleave="resetBg()">
+ <div>
+ <span class="block text-white font-medium item-title text-lg">Ludo Club</span>
+ <span class="text-xs text-royal-400">Moonfrog Labs</span>
+ </div>
+ <div class="text-right">
+ <span class="block text-accent font-bold">10M+ Installs</span>
+ </div>
+ </li>
+ <li class="portfolio-item cursor-pointer flex justify-between items-center border-b border-white/10 pb-4 last:border-0"
+ onmouseenter="changeBg('bg-baahubali')" onmouseleave="resetBg()">
+ <div>
+ <span class="block text-white font-medium item-title text-lg">Baahubali: The Game</span>
+ <span class="text-xs text-royal-400">Official Movie Game</span>
+ </div>
+ <div class="text-right">
+ <span class="block text-accent font-bold">1M+ Installs</span>
+ </div>
+ </li>
+ <li class="portfolio-item cursor-pointer flex justify-between items-center pb-2"
+ onmouseenter="changeBg('bg-solitaire')" onmouseleave="resetBg()">
+ <div>
+ <span class="block text-white font-medium item-title text-lg">Solitaire Candy World</span>
+ <span class="text-xs text-royal-400">Super Huge Studios</span>
+ </div>
+ <div class="text-right">
+ <span class="block text-accent font-bold">New Release</span>
+ </div>
+ </li>
+ </ul>
+ </div>
+ </div>
+
+ <!-- AAA Card Interactive -->
+ <div class="glass-panel rounded-2xl p-8 relative overflow-hidden group min-h-[400px] reveal stagger-2">
+ <!-- Dynamic Backgrounds -->
+ <div class="absolute inset-0 bg-royal-900 z-0"></div>
+<div id="bg-forza" class="portfolio-bg-layer" style="background-image: url('/images/bg-forza.jpg');"></div>
+<div id="bg-battlefield" class="portfolio-bg-layer" style="background-image: url('/images/bg-battlefield.jpg');"></div>
+<div id="bg-fifa" class="portfolio-bg-layer" style="background-image: url('/images/bg-fifa.jpg');"></div>
+<div id="bg-pgr" class="portfolio-bg-layer" style="background-image: url('/images/bg-pgr.jpg');"></div>
+ <div class="absolute inset-0 bg-royal-900/85 z-0"></div>
+
+ <div class="relative z-10">
+ <div class="flex items-center gap-4 mb-8">
+ <div class="p-3 bg-royal-800/50 rounded-lg border border-accent/20">
+ <i data-lucide="monitor-play" class="w-8 h-8 text-accent"></i>
+ </div>
+ <h3 class="text-2xl font-bold text-white">AAA Console & PC</h3>
+ </div>
+ <ul class="space-y-6">
+ <li class="portfolio-item cursor-pointer flex justify-between items-center border-b border-white/10 pb-4 last:border-0"
+ onmouseenter="changeBg('bg-forza')" onmouseleave="resetBg()">
+ <div>
+ <span class="block text-white font-medium item-title text-lg">Forza Motorsport</span>
+ <span class="text-xs text-royal-400">Microsoft</span>
+ </div>
+ <div class="text-right">
+ <span class="block text-accent font-bold">Art Services</span>
+ </div>
+ </li>
+ <li class="portfolio-item cursor-pointer flex justify-between items-center border-b border-white/10 pb-4 last:border-0"
+ onmouseenter="changeBg('bg-battlefield')" onmouseleave="resetBg()">
+ <div>
+ <span class="block text-white font-medium item-title text-lg">Battlefield 2</span>
+ <span class="text-xs text-royal-400">EA / DICE</span>
+ </div>
+ <div class="text-right">
+ <span class="block text-accent font-bold">Assets & Env</span>
+ </div>
+ </li>
+ <li class="portfolio-item cursor-pointer flex justify-between items-center border-b border-white/10 pb-4 last:border-0"
+ onmouseenter="changeBg('bg-fifa')" onmouseleave="resetBg()">
+ <div>
+ <span class="block text-white font-medium item-title text-lg">FIFA Football</span>
+ <span class="text-xs text-royal-400">EA Sports</span>
+ </div>
+ <div class="text-right">
+ <span class="block text-accent font-bold">Char. Art</span>
+ </div>
+ </li>
+<li class="portfolio-item cursor-pointer flex justify-between items-center pb-2"
+                 onmouseenter="changeBg('bg-pgr')" onmouseleave="resetBg()">
+                <div>
+                  <span class="block text-white font-medium item-title text-lg">Project Gotham Racing</span>
+                  <span class="text-xs text-royal-400">Microsoft</span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-accent font-bold">Assets & Env</span>
+                </div>
+              </li>
+ </ul>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Experience Timeline (Refactored for Robust Mobile Layout) -->
+ <section id="experience" class="py-24 relative overflow-hidden bg-royal-850">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+ <div class="text-center mb-16 reveal">
+ <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 font-sans">Leadership Timeline</h2>
+ </div>
+ 
+ <div class="relative timeline-line space-y-12">
+ <!-- Role 1 -->
+ <div class="relative flex md:grid md:grid-cols-2 md:gap-16 items-start md:items-center reveal stagger-1 group gap-x-6">
+ <div class="hidden md:block md:text-right">
+ <span class="text-gold-shine font-bold text-lg group-hover:text-white transition-colors">2020 - Present</span>
+ <h3 class="text-xl font-bold text-white mt-1">CEO & Studio Head</h3>
+ <p class="text-royal-400">Super Huge Studios</p>
+ </div>
+ <div class="md:hidden flex-none w-8 relative flex justify-center pt-1">
+ <div class="w-5 h-5 rounded-full bg-accent border-4 border-royal-900 z-10 group-hover:scale-125 transition-transform duration-300 shadow-[0_0_15px_rgba(212,175,55,0.5)]"></div>
+ </div>
+ <div class="hidden md:block absolute left-1/2 top-0 -ml-[9px] w-[20px] h-[20px] rounded-full bg-accent border-4 border-royal-900 z-10 group-hover:scale-125 transition-transform duration-300 shadow-[0_0_15px_rgba(212,175,55,0.5)]"></div>
+ <div class="flex-auto">
+ <div class="md:hidden mb-2">
+ <span class="text-accent font-bold text-sm">2020 - Present</span>
+ <h3 class="text-xl font-bold text-white">CEO & Studio Head</h3>
+ <p class="text-royal-400">Super Huge Studios</p>
+ </div>
+ <div class="glass-panel p-6 rounded-lg border-l-4 border-accent hover:border-l-white transition-all">
+ <p class="text-royal-300 text-sm">Leading creative direction for hybrid-casual titles. Pioneered AI-driven workflows to accelerate prototyping. Secured publishing partnerships with Kwalee.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Role 2 -->
+ <div class="relative flex md:grid md:grid-cols-2 md:gap-16 items-start md:items-center reveal stagger-2 group gap-x-6">
+ <div class="hidden md:block order-1 glass-panel p-6 rounded-lg border-r-4 border-accent hover:border-r-white transition-all">
+ <p class="text-royal-300 text-sm">Directed central art teams for India's top-grossing games. Established scalable pipelines that reduced rework and increased delivery speed.</p>
+ </div>
+ <div class="md:hidden flex-none w-8 relative flex justify-center pt-1">
+ <div class="w-5 h-5 rounded-full bg-royal-600 border-4 border-royal-900 z-10 group-hover:bg-accent transition-colors duration-300"></div>
+ </div>
+ <div class="hidden md:block absolute left-1/2 top-0 -ml-[9px] w-[20px] h-[20px] rounded-full bg-royal-600 border-4 border-royal-900 z-10 group-hover:bg-accent transition-colors duration-300"></div>
+ <div class="flex-auto order-2">
+ <div class="md:hidden mb-2">
+ <span class="text-royal-400 font-bold text-sm">2015 - 2020</span>
+ <h3 class="text-xl font-bold text-white">Exec. Art Producer</h3>
+ <p class="text-royal-400">Moonfrog Labs</p>
+ </div>
+ <div class="hidden md:block pl-6"> 
+ <span class="text-royal-400 font-bold text-lg group-hover:text-accent transition-colors">2015 - 2020</span>
+ <h3 class="text-xl font-bold text-white mt-1">Exec. Art Producer</h3>
+ <p class="text-royal-400">Moonfrog Labs</p>
+ </div>
+ <div class="md:hidden glass-panel p-6 rounded-lg border-l-4 border-accent hover:border-l-white transition-all">
+ <p class="text-royal-300 text-sm">Directed central art teams for India's top-grossing games. Established scalable pipelines that reduced rework and increased delivery speed.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Role 3 -->
+ <div class="relative flex md:grid md:grid-cols-2 md:gap-16 items-start md:items-center reveal stagger-3 group gap-x-6">
+ <div class="hidden md:block md:text-right">
+ <span class="text-royal-400 font-bold text-lg group-hover:text-accent transition-colors">2007 - 2014</span>
+ <h3 class="text-xl font-bold text-white mt-1">Co-Founder & Director</h3>
+ <p class="text-royal-400">AIGA (Asian Institute of Gaming)</p>
+ </div>
+ <div class="md:hidden flex-none w-8 relative flex justify-center pt-1">
+ <div class="w-5 h-5 rounded-full bg-royal-600 border-4 border-royal-900 z-10 group-hover:bg-accent transition-colors duration-300"></div>
+ </div>
+ <div class="hidden md:block absolute left-1/2 top-0 -ml-[9px] w-[20px] h-[20px] rounded-full bg-royal-600 border-4 border-royal-900 z-10 group-hover:bg-accent transition-colors duration-300"></div>
+ <div class="flex-auto">
+ <div class="md:hidden mb-2">
+ <span class="text-royal-400 font-bold text-sm">2007 - 2014</span>
+ <h3 class="text-xl font-bold text-white">Co-Founder & Director</h3>
+ <p class="text-royal-400">AIGA</p>
+ </div>
+ <div class="glass-panel p-6 rounded-lg border-l-4 border-accent hover:border-l-white transition-all">
+ <p class="text-royal-300 text-sm">Co-founded one of India's earliest game education institutions. Designed curricula and mentored 5,000+ students who now populate the global industry.</p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Role 4 -->
+ <div class="relative flex md:grid md:grid-cols-2 md:gap-16 items-start md:items-center reveal stagger-4 group gap-x-6">
+ <div class="hidden md:block order-1 glass-panel p-6 rounded-lg border-r-4 border-accent hover:border-r-white transition-all">
+ <p class="text-royal-300 text-sm">Core founding member of India's first game studio. Laid the foundation for the region's AAA outsourcing industry. Managed key relationships with EA, Ubisoft, and Microsoft.</p>
+ </div>
+ <div class="md:hidden flex-none w-8 relative flex justify-center pt-1">
+ <div class="w-5 h-5 rounded-full bg-royal-600 border-4 border-royal-900 z-10 group-hover:bg-accent transition-colors duration-300"></div>
+ </div>
+ <div class="hidden md:block absolute left-1/2 top-0 -ml-[9px] w-[20px] h-[20px] rounded-full bg-royal-600 border-4 border-royal-900 z-10 group-hover:bg-accent transition-colors duration-300"></div>
+ <div class="flex-auto order-2">
+ <div class="md:hidden mb-2">
+ <span class="text-royal-400 font-bold text-sm">1997 - 2007</span>
+ <h3 class="text-xl font-bold text-white">Co-Founder & CD</h3>
+ <p class="text-royal-400">Dhruva Interactive</p>
+ </div>
+ <div class="hidden md:block pl-6"> 
+ <span class="text-royal-400 font-bold text-lg group-hover:text-accent transition-colors">1997 - 2007</span>
+ <h3 class="text-xl font-bold text-white mt-1">Co-Founder & CD</h3>
+ <p class="text-royal-400">Dhruva Interactive</p>
+ </div>
+ <div class="md:hidden glass-panel p-6 rounded-lg border-l-4 border-accent hover:border-l-white transition-all">
+ <p class="text-royal-300 text-sm">Core founding member of India's first game studio. Laid the foundation for the region's AAA outsourcing industry. Managed key relationships with EA, Ubisoft, and Microsoft.</p>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Endorsements -->
+ <section class="py-24 border-b border-white/5">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+ <div class="text-center mb-16 reveal">
+ <i data-lucide="quote" class="w-12 h-12 text-accent/30 mx-auto mb-4"></i>
+ <h2 class="text-3xl font-extrabold text-white font-sans">Industry Endorsements</h2>
+ </div>
+ 
+ <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+ <!-- Endorsement 1 -->
+ <div class="glass-panel p-8 rounded-xl relative reveal stagger-1">
+ <p class="text-royal-300 italic mb-6 leading-relaxed">
+ "Joshi is a visionary leader who understands the delicate balance between creative freedom and production reality. His ability to scale art teams while maintaining high quality is unmatched in the region."
+ </p>
+ <div class="flex items-center gap-4">
+ <div class="w-12 h-12 bg-royal-700 rounded-full flex items-center justify-center text-accent font-bold text-xl">R</div>
+ <div>
+ <div class="text-white font-bold">Rajesh Rao</div>
+ <div class="text-xs text-accent">CEO Dhruva Interactive, Chairman IGDC</div>
+ <div class="text-[10px] text-royal-400 mt-0.5">Founder, India's First Game Studio (1997)</div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Endorsement 2 -->
+ <div class="glass-panel p-8 rounded-xl relative reveal stagger-2">
+ <p class="text-royal-300 italic mb-6 leading-relaxed">
+ "Working with Joshi at Moonfrog was a masterclass in art production. He streamlined our pipelines and elevated the visual fidelity of Teen Patti Gold to a level that set the market standard."
+ </p>
+ <div class="flex items-center gap-4">
+ <div class="w-12 h-12 bg-royal-700 rounded-full flex items-center justify-center text-accent font-bold text-xl">T</div>
+ <div>
+ <div class="text-white font-bold">Tanay Tayal</div>
+ <div class="text-xs text-accent">Co-Founder, Moonfrog Labs</div>
+ </div>
+ </div>
+ </div>
+
+ <!-- Endorsement 3: Mark Skaggs -->
+ <div class="glass-panel p-8 rounded-xl relative reveal stagger-3">
+ <p class="text-royal-300 italic mb-6 leading-relaxed">
+ "Joshi is one of the best, if not the best art managers I’ve ever worked with. He is always positive, polite, and professional. He cares about the artists and knows that beyond getting things done, his role is to help level them up. He’s creating an art culture responsible for some of the best art coming out of any studio in India, and it’s been my pleasure to work with him."
+ </p>
+ <div class="flex items-center gap-4">
+ <div class="w-12 h-12 bg-royal-700 rounded-full flex items-center justify-center text-accent font-bold text-xl">M</div>
+ <div>
+ <div class="text-white font-bold">Mark Skaggs</div>
+ <div class="text-xs text-accent">Creator of Farmville / Board Member</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Contact Section -->
+ <section id="contact" class="py-24">
+ <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+ <div class="inline-block p-4 rounded-full bg-accent/10 mb-6 animate-pulse-slow">
+ <i data-lucide="send" class="w-8 h-8 text-accent"></i>
+ </div>
+ <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 font-sans">Let's Build Something Extraordinary</h2>
+ <p class="text-royal-300 mb-10 text-lg">
+ Available for Studio Leadership, Art Direction, and Strategic Advisory Roles.
+ </p>
+ 
+ <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+ <a href="mailto:joshimarky@gmail.com" class="glass-panel p-6 rounded-xl hover:bg-royal-800 transition-all group hover:-translate-y-2">
+ <div class="flex flex-col items-center">
+ <i data-lucide="mail" class="w-6 h-6 text-royal-400 group-hover:text-accent mb-3 transition-colors"></i>
+ <span class="text-white font-medium">Email Me</span>
+ <span class="text-xs text-royal-400 mt-1">joshimarky@gmail.com</span>
+ </div>
+ </a>
+ 
+ <a href="https://www.linkedin.com/in/joshimark" target="_blank" class="glass-panel p-6 rounded-xl hover:bg-royal-800 transition-all group hover:-translate-y-2">
+ <div class="flex flex-col items-center">
+ <i data-lucide="linkedin" class="w-6 h-6 text-royal-400 group-hover:text-accent mb-3 transition-colors"></i>
+ <span class="text-white font-medium">LinkedIn</span>
+ <span class="text-xs text-royal-400 mt-1">Connect on Profile</span>
+ </div>
+ </a>
+ 
+ <div class="glass-panel p-6 rounded-xl hover:bg-royal-800 transition-all group cursor-default hover:-translate-y-2">
+ <div class="flex flex-col items-center">
+ <i data-lucide="map-pin" class="w-6 h-6 text-royal-400 group-hover:text-accent mb-3 transition-colors"></i>
+ <span class="text-white font-medium">Location</span>
+ <span class="text-xs text-royal-400 mt-1">Bangalore, India</span>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- Footer -->
+ <footer class="bg-black/50 py-12 border-t border-white/10">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+ <p class="text-royal-400 text-sm">
+ &copy; 2026 Joshi Mark Premnath. All Rights Reserved.
+ </p>
+ 
+ <button class="flex items-center gap-2 text-sm text-royal-300 hover:text-accent transition-colors">
+ <i data-lucide="download" class="w-4 h-4"></i> Download Executive Resume
+ </button>
+ </div>
+ </footer>
+
+<!-- Initialize Scripts -->
+<script>
+// Icons are initialized via /src/main.js (Vite module)
+ 
+ // 1. Navbar Scroll Effect
+ window.addEventListener('scroll', function() {
+ const navbar = document.getElementById('navbar');
+ if (window.scrollY > 20) {
+ navbar.classList.add('bg-royal-900/95', 'shadow-lg');
+ } else {
+ navbar.classList.remove('bg-royal-900/95', 'shadow-lg');
+ }
+ });
+
+ // 2. Mobile Menu Toggle (Animation)
+ const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+ const mobileMenu = document.getElementById('mobile-menu');
+ 
+ mobileMenuBtn.addEventListener('click', () => {
+ mobileMenu.classList.toggle('hidden');
+ });
+
+ // 3. Interactive Portfolio Logic
+ function changeBg(elementId) {
+ // Hide all active backgrounds
+ document.querySelectorAll('.portfolio-bg-layer').forEach(el => {
+ el.classList.remove('portfolio-bg-active');
+ });
+ // Show target
+ const target = document.getElementById(elementId);
+ if(target) target.classList.add('portfolio-bg-active');
+ }
+
+ function resetBg() {
+ document.querySelectorAll('.portfolio-bg-layer').forEach(el => {
+ el.classList.remove('portfolio-bg-active');
+ });
+ }
+
+ // 4. Intersection Observer for Scroll Animations
+ const observerOptions = {
+ root: null,
+ rootMargin: '0px',
+ threshold: 0.1
+ };
+
+ const observer = new IntersectionObserver((entries, observer) => {
+ entries.forEach(entry => {
+ if (entry.isIntersecting) {
+ entry.target.classList.add('active');
+ }
+ });
+ }, observerOptions);
+
+ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+ // 5. Number Counter Animation
+ const counterObserver = new IntersectionObserver((entries, observer) => {
+ entries.forEach(entry => {
+ if (entry.isIntersecting) {
+ const counters = entry.target.querySelectorAll('.counter');
+ counters.forEach(counter => {
+ const target = +counter.getAttribute('data-target');
+ const duration = 2000;
+ const increment = target / (duration / 16);
+ 
+ let current = 0;
+ const updateCounter = () => {
+ current += increment;
+ if (current < target) {
+ counter.innerText = Math.ceil(current);
+ requestAnimationFrame(updateCounter);
+ } else {
+ counter.innerText = target;
+ if(target >= 1000) {
+ counter.innerText = (target / 1000) + 'k';
+ }
+ }
+ };
+ updateCounter();
+ });
+ observer.unobserve(entry.target);
+ }
+ });
+ }, { threshold: 0.5 });
+
+  const impactSection = document.getElementById('impact');
+  if(impactSection) counterObserver.observe(impactSection);
+
+  
+
+  // 6. Smooth Scroll for Anchor Links
+ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+ anchor.addEventListener('click', function (e) {
+ e.preventDefault();
+ const targetId = this.getAttribute('href');
+ 
+ // Fix: Handle href="#" which causes querySelector error
+ if (targetId === '#') {
+ window.scrollTo({
+ top: 0,
+ behavior: 'smooth'
+ });
+ return;
+ }
+
+ // Check if element exists before scrolling
+ const targetElement = document.querySelector(targetId);
+ if (targetElement) {
+ targetElement.scrollIntoView({
+ behavior: 'smooth'
+ });
+ }
+ });
+ });
+ </script>
+  <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
