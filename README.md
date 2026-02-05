@@ -48,4 +48,3 @@ cp "/Users/markjoshipremnath/Documents/01_JOSHI/JoshiMark_Profile_Resume/Send/Ad
 ```
 
 The button in the hero links to `/Resume_JoshiMarkPremnath_v1.0.pdf` and will trigger a browser download when present.
-
